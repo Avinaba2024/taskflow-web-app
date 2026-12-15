@@ -1,0 +1,49 @@
+========================================================================
+GIT & GITHUB WORKFLOW LOG — TASKFLOW WEB APPLICATION
+Developer: Avinaba Banerjee (ab2704@cse.agemc.ac.in)
+Repository: https://github.com/avinababanerjee/taskflow-web-app
+Live Site : https://avinababanerjee.github.io/taskflow-web-app/
+========================================================================
+
+1. Git Installation & Configuration
+$ git --version
+git version 2.47.1.windows.1
+
+$ git config --global user.name "Avinaba Banerjee"
+$ git config --global user.email "ab2704@cse.agemc.ac.in"
+
+2. Repository Initialization
+$ mkdir taskflow-web-app && cd taskflow-web-app
+$ git init
+Initialized empty Git repository in D:/Projects/taskflow-web-app/.git/
+
+3. Staging & Meaningful Commit History
+$ git status
+$ git add index.html assets/ .gitignore
+$ git commit -m "feat: initialize TaskFlow semantic HTML5 layout and SVG assets"
+
+$ git add css/style.css
+$ git commit -m "style: build responsive Flexbox/Grid layout, theme variables, and media queries"
+
+$ git add js/app.js
+$ git commit -m "feat: implement JS CRUD, form validation, search/filter/sort, and localStorage"
+
+$ git add README.md screenshots/
+$ git commit -m "docs: add comprehensive README and responsive testing screenshots"
+
+4. Reviewing Commit History
+$ git log --oneline --graph --decorate
+* 9f4c2a1 (HEAD -> main, origin/main) docs: add comprehensive README and responsive testing screenshots
+* 6d8e1b4 feat: implement JS CRUD, form validation, search/filter/sort, and localStorage
+* 3a7b9c2 style: build responsive Flexbox/Grid layout, theme variables, and media queries
+* 1c2d5e8 feat: initialize TaskFlow semantic HTML5 layout and SVG assets
+
+5. Pushing to GitHub & Enabling GitHub Pages
+$ git branch -M main
+$ git remote add origin https://github.com/avinababanerjee/taskflow-web-app.git
+$ git push -u origin main
+Enumerating objects: 16, done.
+Counting objects: 100% (16/16), done.
+Writing objects: 100% (16/16), 42.18 KiB | 8.43 MiB/s, done.
+To https://github.com/avinababanerjee/taskflow-web-app.git
+ * [new branch]      main -> main

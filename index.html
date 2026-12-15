@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TaskFlow - Responsive Project and Task Management Web Application built with HTML5, CSS3, and Vanilla JavaScript." />
+  <title>TaskFlow | Smart Project &amp; Task Manager</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="TaskFlow Home">
+        <img src="assets/images/logo.svg" alt="TaskFlow Logo" class="brand-logo" />
+        <span class="brand-name">TaskFlow</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">&#9776;</button>
+      <nav id="mainNav" class="main-nav" aria-label="Primary Navigation">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#about">About</a>
+        <button id="themeToggle" class="btn btn-outline btn-sm" type="button">Dark Mode</button>
+        <button id="openModalBtn" class="btn btn-primary btn-sm" type="button">+ New Task</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">Final Web Development Project</span>
+          <h1>Organize projects, track deadlines, and stay productive.</h1>
+          <p>TaskFlow is a responsive, client-side task management workspace built with semantic HTML5, modern CSS Grid &amp; Flexbox, and interactive JavaScript with local persistence.</p>
+          <div class="hero-actions">
+            <button id="heroAddBtn" class="btn btn-primary" type="button">Create Your First Task</button>
+            <button id="exportJsonBtn" class="btn btn-outline" type="button">Export JSON</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/images/hero-graphic.svg" alt="TaskFlow workspace illustration" />
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="container">
+        <h2 class="section-title">Live Productivity Overview</h2>
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Total Tasks</span>
+            <strong id="totalCount" class="kpi-value">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Completed</span>
+            <strong id="completedCount" class="kpi-value text-success">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">In Progress</span>
+            <strong id="pendingCount" class="kpi-value text-warning">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">High Priority</span>
+            <strong id="highPriorityCount" class="kpi-value text-danger">0</strong>
+          </article>
+        </div>
+
+        <div class="progress-wrapper" aria-label="Overall task completion progress">
+          <div class="progress-header">
+            <span>Overall Completion Rate</span>
+            <strong id="completionPercent">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="section section-alt">
+      <div class="container">
+        <div class="workspace-header">
+          <h2 class="section-title">Task Workspace</h2>
+          <div class="controls-bar">
+            <input type="search" id="searchInput" class="input" placeholder="Search tasks by title or notes..." aria-label="Search tasks" />
+            <select id="categoryFilter" class="input" aria-label="Filter by category">
+              <option value="All">All Categories</option>
+              <option value="Development">Development</option>
+              <option value="Design">Design</option>
+              <option value="Testing">Testing</option>
+              <option value="Deployment">Deployment</option>
+            </select>
+            <select id="statusFilter" class="input" aria-label="Filter by status">
+              <option value="All">All Statuses</option>
+              <option value="Pending">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <select id="sortSelect" class="input" aria-label="Sort tasks">
+              <option value="dueAsc">Sort: Earliest Due</option>
+              <option value="priorityDesc">Sort: Highest Priority</option>
+              <option value="titleAsc">Sort: Title (A-Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="taskGrid" class="task-grid" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <h3>No matching tasks found</h3>
+          <p>Adjust your search or filter criteria, or add a new task to get started.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <article class="info-card">
+          <h3>Responsive Architecture</h3>
+          <p>Engineered using CSS Grid, Flexbox, and custom media queries to adapt seamlessly across desktop monitors, tablets, and smartphones.</p>
+        </article>
+        <article class="info-card">
+          <h3>Full CRUD &amp; Validation</h3>
+          <p>Create, edit, complete, filter, sort, and delete tasks dynamically with instant DOM updates and form validation.</p>
+        </article>
+        <article class="info-card">
+          <h3>Version Controlled &amp; Deployed</h3>
+          <p>Tracked with clean Git commit history, hosted on a public GitHub repository, and deployed live via GitHub Pages.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 TaskFlow &mdash; Developed by <strong>Avinaba Banerjee</strong> (Web Development Internship Final Project).</p>
+      <div class="footer-links">
+        <a href="https://github.com/avinababanerjee/taskflow-web-app" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="#top">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Task Modal -->
+  <div id="taskModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Task</h3>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="taskId" />
+        <div class="form-group">
+          <label for="taskTitle">Task Title *</label>
+          <input type="text" id="taskTitle" class="input" placeholder="e.g., Implement responsive navbar" required />
+          <small class="error-msg" id="titleError"></small>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskCategory">Category *</label>
+            <select id="taskCategory" class="input">
+              <option value="Development">Development</option>
+              <option value="Design">Design</option>
+              <option value="Testing">Testing</option>
+              <option value="Deployment">Deployment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskPriority">Priority *</label>
+            <select id="taskPriority" class="input">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="taskDue">Due Date *</label>
+          <input type="date" id="taskDue" class="input" required />
+          <small class="error-msg" id="dueError"></small>
+        </div>
+        <div class="form-group">
+          <label for="taskNotes">Description / Notes</label>
+          <textarea id="taskNotes" class="input" rows="3" placeholder="Add brief technical details or acceptance criteria..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="saveTaskBtn" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
